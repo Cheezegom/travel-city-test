@@ -4,80 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세계 도시 몇 개 가봤어? 한국 출발 난이도판</title>
-<meta name="claude:search" content="한국에서 출발하는 기준으로 243곳의 여행 난이도를 1점부터 5점까지 매긴 세계 도시·관광지 체크리스트. 가본 곳을 눌러 여권 도장을 찍으면 점수와 여행자 등급이 바로 계산된다. 하늘색 바탕에 빨간 도장, 탑승권 모양 점수판. 버킷리스트, 여행 빙고, 가본 나라 테스트.">
+<meta name="claude:search" content="한국에서 출발하는 기준으로 여행 난이도를 1점부터 5점까지 매긴 세계 도시·관광지 체크리스트. 가본 곳을 누르면 체크되고 점수와 여행자 등급이 바로 계산된다. 파스텔 색 카드와 귀여운 여권 캐릭터가 등급에 맞춰 말을 건다. 버킷리스트, 여행 빙고, 가본 나라 테스트.">
+<meta name="description" content="인천 출발 기준 243곳, 750점 만점. 가본 도시를 체크하고 내 여행 점수와 등급을 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cheezegom.github.io/travel-city-test/">
+<meta property="og:title" content="세계 도시 몇 개 가봤어? 한국 출발 난이도판">
+<meta property="og:description" content="243곳 · 750점 만점. 나는 몇 점일까? 친구랑 점수 대결해 보세요!">
+<meta property="og:image" content="https://cheezegom.github.io/travel-city-test/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: 장난스러운 SNS 테스트, 하지만 채점 기준은 진지하게
-IDEA: 여권 사증 페이지 — 가본 도시를 누르면 빨간 입국 도장이 찍힌다
-PICTURE: 탑승권 모양 점수판 + 도장 찍히는 체크리스트 자체
-COLOUR and TYPE: 하늘색 필드, 흰 종이, 도장 빨강 / Black Han Sans + Noto Sans KR
-LAYOUT: 제목 → 탑승권 점수판(스티키) → 1~5점 구역, 좁은 화면은 1열
+VOICE: 다정하고 귀여운 SNS 테스트, 그래도 읽기는 확실하게
+IDEA: 캐릭터 스티커가 붙은 파스텔 여행 다이어리
+PICTURE: 말풍선으로 등급을 알려주는 여권 캐릭터 + 점수별 색이 다른 체크 카드
+COLOUR and TYPE: 라벤더 바탕, 점수별 파스텔(민트·하늘·버터·피치·라일락) / Jua + Noto Sans KR
+LAYOUT: 히어로 → 슬림 점수바(스티키) → 점수 바로가기 칩 → 점수 카드 안에 나라별 묶음
 */
-:root{color-scheme:light dark;--sky:light-dark(#3d9be9,#0d2a47);--bg:light-dark(#eaf4fd,#08182a);--paper:light-dark(#ffffff,#112538);--ink:light-dark(#10223a,#e8f1fa);--mute:light-dark(#5a6b80,#9db2c8);--line:light-dark(#d4e3f1,#24405c);--red:light-dark(#e23b3b,#ff6161)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ff,#17132b);--card:light-dark(#ffffff,#231d3d);--ink:light-dark(#2a2250,#f1edff);--mute:light-dark(#5f5880,#b9b0dc);--line:light-dark(#e6e0f6,#3a3260);--hero:light-dark(#e9e2ff,#221b40);--red:light-dark(#e8456b,#ff7c9b);
+--t1:light-dark(#d4f5e4,#173a2c);--d1:light-dark(#178a55,#6fe0a8);
+--t2:light-dark(#d6e9ff,#172d4d);--d2:light-dark(#2463c7,#8cbcff);
+--t3:light-dark(#fff1bf,#3a3015);--d3:light-dark(#9a6400,#ffd76a);
+--t4:light-dark(#ffe0d1,#43231a);--d4:light-dark(#c24619,#ff9f7a);
+--t5:light-dark(#ebdfff,#2e2350);--d5:light-dark(#6d3fd0,#c2a3ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.top{background:var(--sky);color:#fff;padding-bottom:90px}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0 0 10px;text-wrap:balance}
-.top p{margin:0;max-width:62ch;opacity:.92}
-.pass{position:sticky;top:8px;z-index:5;max-width:1100px;margin:-70px auto 0;background:var(--paper);border-radius:18px;box-shadow:0 10px 30px #0b2a4a33;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:hidden}
-.pass>div{padding:18px 22px}
-.stub{border-left:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;gap:8px}
-.lbl{font-size:13px;color:var(--mute)}
-.score{font:400 clamp(40px,8vw,64px)/1 "Black Han Sans",sans-serif;color:var(--red)}
-.score small{font-size:.4em;color:var(--mute)}
-.rank{font-weight:700;font-size:18px}
-.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
-.meter i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
-button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-button:focus-visible,.city:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.tier{margin-top:36px}
-.th{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.th h2{font:400 32px/1.05 "Black Han Sans",sans-serif;margin:0}
-.th .cnt{color:var(--red);font-weight:700}
-.why{color:var(--mute);margin:0 0 14px;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.city{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:72px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.city b{font-size:17px}
-.city span{font-size:13px;color:var(--mute)}
-.city .stamp{position:absolute;right:8px;top:50%;width:54px;height:54px;margin-top:-27px;border:3px solid var(--red);border-radius:50%;color:var(--red);font:400 13px/1 "Black Han Sans",sans-serif;display:grid;place-items:center;transform:rotate(-14deg) scale(1.6);opacity:0;transition:.25s}
-.city.on{border-color:var(--red)}
-.city.on .stamp{opacity:.85;transform:rotate(-14deg) scale(1)}
-.note{font-size:13px;color:var(--mute);margin-top:40px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}
-.toast.show{opacity:1}
-@media(max-width:600px){.top{padding-bottom:70px}.pass{grid-template-columns:auto minmax(0,1fr);margin-top:-52px;border-radius:14px}.pass>div{padding:8px 12px}.pass>div:first-child .lbl{display:none}.score{font-size:30px}.meter{height:4px;margin-top:4px}.stub{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.stub .lbl{font-size:11px;line-height:1.2}.rank{font-size:14px;line-height:1.25}.stub .row{flex-wrap:nowrap;gap:4px}.stub button{min-height:36px;padding:0 9px;font-size:13px;white-space:nowrap}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.city{min-height:56px;padding:8px 6px;border-radius:9px}.city b{font-size:13px;line-height:1.25;word-break:keep-all}.city span{font-size:11px;line-height:1.3}.city .stamp{width:34px;height:34px;margin-top:-17px;right:3px;font-size:10px;border-width:2px}.th h2{font-size:24px}}
-@media(max-width:400px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--hero);padding:clamp(28px,5vw,56px) 0 72px;border-radius:0 0 36px 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font:400 clamp(32px,5.6vw,50px)/1.12 "Jua",sans-serif;margin:0 0 12px;text-wrap:balance}
+.hero p{margin:0;color:var(--mute);font-size:17px;max-width:46ch}
+.buddy{display:flex;align-items:center;gap:14px;justify-content:center}
+.buddy svg{width:clamp(110px,16vw,170px);height:auto;flex:none;filter:drop-shadow(0 10px 14px #6d3fd033)}
+.bubble{position:relative;background:var(--card);border-radius:20px;padding:14px 16px;font:400 18px/1.35 "Jua",sans-serif;max-width:220px;box-shadow:0 6px 18px #2a225014}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:var(--card)}
+.plane{transform-origin:85px 85px;animation:orbit 7s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.bar{position:sticky;top:8px;z-index:5;margin:-44px auto 0;max-width:1100px;padding:0 max(4vw,14px)}
+.barin{background:var(--card);border-radius:22px;box-shadow:0 10px 28px #2a225022;display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
+.score{font:400 40px/1 "Jua",sans-serif;color:var(--red);white-space:nowrap}
+.score small{font-size:16px;color:var(--mute)}
+.mid{flex:1 1 200px}
+.rank{font-weight:700;font-size:17px}
+.rank small{font-weight:500;color:var(--mute);font-size:14px;margin-left:6px}.rank i{font-style:normal}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--d1),var(--d2),var(--d5),var(--red));transition:width .4s}
+.btns{display:flex;gap:8px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);white-space:nowrap}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--d5);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.chip{flex:none;text-decoration:none;color:var(--d);background:var(--t);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;white-space:nowrap}
+.chip b{font-weight:500;opacity:.85;margin-left:4px}
+.tier{background:var(--card);border-radius:28px;margin-top:22px;overflow:hidden;border:1.5px solid var(--line)}
+.th{background:var(--t);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.num{width:54px;height:54px;border-radius:18px;background:var(--d);color:var(--card);display:grid;place-items:center;font:400 30px/1 "Jua",sans-serif}
+.th h2{font:400 26px/1.15 "Jua",sans-serif;margin:0}
+.th p{margin:2px 0 0;font-size:14.5px;color:var(--ink);opacity:.82}
+.cnt{font-weight:700;color:var(--d);background:var(--card);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.body{padding:8px 20px 20px}
+.ctry{font-size:14px;font-weight:700;color:var(--mute);margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.ctry::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d)}
+.ctry small{font-weight:500;opacity:.8;margin-left:2px}.city small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:1px}.city.on small{color:var(--ink);opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.city{position:relative;min-height:50px;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:15.5px;font-weight:700;text-align:left;line-height:1.3;word-break:keep-all;transition:transform .15s,background .15s}
+.city:hover{border-color:var(--d)}
+.city:active{transform:scale(.96)}
+.city.on{background:var(--t);border-color:var(--d);padding-right:34px}
+.city.on::after{content:"✓";position:absolute;right:8px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:var(--d);color:var(--card);font-size:13px;display:grid;place-items:center}
+.note{font-size:13.5px;color:var(--mute);margin:32px auto 48px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.buddy #mascot{display:contents}
+.chal{background:#2a2250;color:#fff}.chalin{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}.chal p{margin:0;flex:1;font-size:15px}.chal b{color:#ffd76a}.chal span{margin-left:6px}
+.chal button{background:none;border:0;color:#fff;font-size:24px;width:44px;height:44px;flex:none}
+dialog{border:0;padding:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(440px,94vw);max-height:94vh}
+dialog::backdrop{background:#17132bb3}
+.dlgin{padding:18px;display:grid;gap:12px}
+.dlgh{display:flex;align-items:center;justify-content:space-between}.dlgh h3{margin:0;font:400 24px/1.2 "Jua",sans-serif}
+.x{background:none;border:0;font-size:28px;width:44px;height:44px}
+#pv{width:100%;max-height:48vh;object-fit:contain;border-radius:16px;background:var(--hero);aspect-ratio:9/16}
+.nmw{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+.nmw input{font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dbtns .main{grid-column:1/-1}
+.tip{margin:0;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.buddy{justify-content:flex-start}.buddy svg{width:96px}.bubble{font-size:16px}}
+@media(max-width:600px){
+html{scroll-padding-top:80px}
+.hero{padding-bottom:60px;border-radius:0 0 26px 26px}.hero p{font-size:15.5px}
+.bar{margin-top:-36px}.barin{gap:10px;padding:8px 10px;flex-wrap:nowrap;border-radius:18px}
+.score{font-size:26px;flex:none}.score small{font-size:11px}.mid{flex:1 1 0}.btns{flex:none}
+.rank{font-size:14px;line-height:1.25}.rank small{display:block;margin:0;font-size:12px}
+.meter{height:5px;margin-top:4px}
+.btns{gap:4px}.btn{min-height:38px;padding:0 10px;font-size:13px;border-radius:12px}
+.tier{border-radius:22px}.th{padding:14px;gap:10px;grid-template-columns:auto minmax(0,1fr)}.cnt{grid-column:1/-1;justify-self:start}
+.num{width:44px;height:44px;font-size:24px;border-radius:14px}.th h2{font-size:21px}
+.body{padding:4px 12px 14px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.city{font-size:14px;padding:9px 6px;text-align:center;min-height:46px;border-radius:13px}
+.city.on{padding-right:6px}.city.on::after{right:-4px;top:-6px;margin:0;width:18px;height:18px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
+<div class="chal" id="chal" hidden><div class="wrap chalin"><p><b id="chT"></b><span id="chS"></span></p><button id="chX" aria-label="도전장 닫기">×</button></div></div>
+<header class="hero"><div class="wrap">
+<div>
 <h1>세계 도시 몇 개 가봤어? 한국 출발 난이도판</h1>
 <p>인천 출발 기준으로 비행시간, 직항 여부, 비자, 비용을 따져 1점부터 5점까지 매겼어요. 가본 곳을 눌러 여권에 도장을 찍어보세요!</p>
+</div>
+<div class="buddy" aria-hidden="true">
+<div id="mascot"></div>
+<div class="bubble" id="say">아직 도장이 하나도 없어요. 같이 떠나요!</div>
+</div>
 </div></header>
 
-<section class="pass" aria-live="polite">
-<div>
-<div class="lbl">내 여권 점수</div>
-<div class="score"><span id="sc">0</span><small> / <span id="mx">0</span>점</small></div>
-<div class="meter"><i id="bar"></i></div>
-</div>
-<div class="stub">
-<div><div class="lbl">여행자 등급 · <span id="ct">0</span>곳 방문</div><div class="rank" id="rk">집이 최고야</div></div>
-<div class="row"><button class="main" id="copy">결과 복사</button><button id="reset">초기화</button></div>
-</div>
-</section>
+<div class="bar"><div class="barin" aria-live="polite">
+<div class="score"><span id="sc">0</span><small> / <span id="mx">0</span></small></div>
+<div class="mid"><div class="rank"><b id="rk">집이 최고야</b><small><i id="ct">0</i>곳 방문</small></div><div class="meter"><i id="bar"></i></div></div>
+<div class="btns"><button class="btn main" id="copy">결과 공유</button><button class="btn" id="reset">초기화</button></div>
+</div></div>
 
-<main class="band"><div class="wrap" id="tiers"></div>
-<p class="note wrap">채점 기준은 2026년 12월 기준 인천 출발 일반 노선을 대략 따진 자비스 주관입니다. 노선·비자 정책은 수시로 바뀌니 실제 여행 계획은 꼭 따로 확인하세요. 체크 기록은 이 브라우저에만 저장됩니다.</p>
+<main class="wrap">
+<nav class="chips" id="chips" aria-label="점수별 바로가기"></nav>
+<div id="tiers"></div>
+<p class="note">채점은 2026년 12월 기준 인천 출발 일반 노선을 대략 따진 주관적인 기준이에요. 노선·비자 정책은 자주 바뀌니 실제 여행 계획은 따로 확인하세요. 체크 기록은 이 브라우저에만 저장돼요.</p>
 </main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlgin">
+<div class="dlgh"><h3 id="dlgT">내 결과 공유하기</h3><button class="x" id="dx" aria-label="닫기">×</button></div>
+<img id="pv" alt="내 여행 점수 결과 카드 미리보기">
+<label class="nmw">카드에 넣을 이름 (선택)<input id="nm" maxlength="10" placeholder="예: 여행왕" autocomplete="off"></label>
+<div class="dbtns"><button class="btn main" id="sh">공유하기</button><button class="btn" id="sv">이미지 저장</button><button class="btn" id="lk">도전장 링크 복사</button></div>
+<p class="tip">이미지를 인스타 스토리에 올리고, 도전장 링크를 단톡방에 던져보세요. 링크를 연 친구에게 내 점수가 보여요.</p>
+</div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -90,19 +157,84 @@ const T=[
  {p:5,n:"인생 버킷리스트",w:"경유 2회 이상, 고산병·퍼밋·원정급 비용 중 최소 하나. 다녀오면 평생 술자리 썰 보장.",c:[["마추픽추","페루"],["우유니 소금사막","볼리비아"],["파타고니아","칠레·아르헨티나"],["이과수 폭포","브라질·아르헨티나"],["갈라파고스","에콰도르"],["이스터섬","칠레"],["세렝게티","탄자니아"],["모론다바 바오밥길","마다가스카르"],["라싸","중국 티베트"],["팀푸","부탄"],["소코트라","예멘"],["스발바르","노르웨이"],["누크","그린란드"],["남극 반도","남극"],["보라보라","프랑스령 폴리네시아"],["빅토리아 폭포","짐바브웨·잠비아"],["나미브 사막","나미비아"],["킬리만자로","탄자니아"],["마나우스 아마존","브라질"],["바이칼 호수","러시아"],["캄차카","러시아"],["파미르 하이웨이","타지키스탄"],["에베레스트 베이스캠프","네팔"],["레·라다크","인도"],["다나킬 사막","에티오피아"],["푸나푸티","투발루"],["아피아","사모아"],["시베리아 횡단열차 완주","러시아"],["트리스탄다쿠냐","영국령"],["북극권 오로라 캠프","캐나다 유콘"],["다르바자 지옥의 문","투르크메니스탄"],["브윈디 고릴라 트레킹","우간다"],["라자암팟","인도네시아"],["앙헬 폭포","베네수엘라"],["렌소이스 사막","브라질"],["아타카마 사막","칠레"],["나스카 라인","페루"],["칭기 드 베마라","마다가스카르"],["송쿨 호수","키르기스스탄"],["오이먀콘","러시아"],["일룰리사트","그린란드"],["세인트헬레나","영국령"],["마르케사스 제도","프랑스령 폴리네시아"],["고로카","파푸아뉴기니"],["나우루","나우루"],["세인트루시아","세인트루시아"],["고비사막","몽골"],["오카방고 델타","보츠와나"],["시우다드 페르디다","콜롬비아"],["라로통가","쿡 제도"],["카라코람 하이웨이","파키스탄"],["사우스조지아섬","영국령"]]}
 ];
 const R=[[0,"집이 최고야"],[1,"동네 마실러"],[45,"연차 알뜰 소진러"],[135,"마일리지 적립왕"],[270,"여권 도장 수집가"],[420,"인간 철새"],[570,"사실상 지구 주민"]];
+const SAY=["아직 도장이 하나도 없어요. 같이 떠나요!","첫 도장 축하해요! 이제 시작이에요","연차를 알뜰하게 쓰는 타입이군요","마일리지 쌓이는 소리가 들려요","여권이 점점 두꺼워지고 있어요!","혹시 집에는 가끔 들르세요?","지구 주민증 발급 완료!"];
+const MOUTH=["M79 96q6-4 12 0","M76 94q9 9 18 0","M76 94q9 9 18 0","M74 93q11 12 22 0","M74 92q11 14 22 0","M73 91q12 16 24 0","M72 90q13 18 26 0"];
+let lastRi=-1;
+const ACC=[
+ '<path d="M48 40L98 2L126 36Z" fill="#7fb2ff"/><circle cx="98" cy="4" r="7" fill="#fff"/><text x="134" y="34" font-size="22" font-weight="700" font-family="sans-serif" fill="#6d3fd0">z</text>',
+ '',
+ '<ellipse cx="85" cy="34" rx="60" ry="10" fill="#f2c96b"/><path d="M56 34Q58 6 85 6T114 34Z" fill="#f7d886"/><rect x="57" y="25" width="56" height="7" fill="#e8456b"/>',
+ 'G',
+ '<path d="M46 42Q85 4 124 42Z" fill="#2a2250"/><rect x="42" y="36" width="86" height="9" rx="4.5" fill="#1a1440"/><circle cx="85" cy="25" r="5" fill="#ffd76a"/>G',
+ '<ellipse cx="85" cy="34" rx="60" ry="10" fill="#f2c96b"/><path d="M56 34Q58 6 85 6T114 34Z" fill="#f7d886"/><circle cx="104" cy="24" r="7" fill="#ff9db5"/><circle cx="92" cy="20" r="5" fill="#fff"/>G',
+ '<path d="M54 38L60 8L73 25L85 2L97 25L110 8L116 38Z" fill="#ffd76a" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round"/><circle cx="85" cy="16" r="4" fill="#e8456b"/>G'];
+const GL='<rect x="54" y="72" width="28" height="18" rx="8" fill="#2a2250"/><rect x="88" y="72" width="28" height="18" rx="8" fill="#2a2250"/><path d="M82 79h6" stroke="#2a2250" stroke-width="3"/><path d="M60 76l8 0" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>';
+const mascot=(ri,plane)=>{const a=ACC[ri]||"",g=a.endsWith("G"),acc=g?a.slice(0,-1):a;
+ const eyes=ri===0?'<path d="M61 83q7 6 14 0M95 83q7 6 14 0" stroke="#2a2250" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<circle cx="68" cy="82" r="6.5" fill="#2a2250"/><circle cx="102" cy="82" r="6.5" fill="#2a2250"/><circle cx="70" cy="80" r="2" fill="#fff"/><circle cx="104" cy="80" r="2" fill="#fff"/>';
+ return `<svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg"><ellipse cx="85" cy="156" rx="46" ry="7" fill="#6d3fd0" opacity=".12"/><rect x="38" y="30" width="94" height="118" rx="26" fill="#8f6cf0"/><rect x="38" y="30" width="94" height="112" rx="26" fill="#a98bff"/><rect x="50" y="46" width="70" height="8" rx="4" fill="#fff" opacity=".35"/><circle cx="85" cy="122" r="11" fill="none" stroke="#ffe27a" stroke-width="3"/><path d="M78 122h14M85 111c-5 6-5 16 0 22M85 111c5 6 5 16 0 22" stroke="#ffe27a" stroke-width="2" fill="none"/>${eyes}${g?GL:""}<ellipse cx="58" cy="97" rx="8" ry="5" fill="#ff9db5"/><ellipse cx="112" cy="97" rx="8" ry="5" fill="#ff9db5"/><path d="${MOUTH[ri]}" stroke="#2a2250" stroke-width="3.5" fill="none" stroke-linecap="round"/>${acc}${plane?'<g class="plane"><g transform="translate(150 40) rotate(40)"><path d="M0 -12l3 8 10 4-10 3-1 9 3 3-5-1-5 1 3-3-1-9-10-3 10-4z" fill="#e8456b"/></g></g>':""}</svg>`};
+const CO=["아시아","중동","유럽","아프리카","북미·카리브","중남미","오세아니아","극지·외딴 섬"];
+const CM={"아시아":["대만","일본","중국","중국 티베트","베트남","태국","필리핀","말레이시아","인도네시아","싱가포르","캄보디아","라오스","미얀마","몽골","네팔","부탄","인도","스리랑카","몰디브","카자흐스탄","우즈베키스탄","키르기스스탄","타지키스탄","투르크메니스탄","파키스탄","러시아"],"중동":["UAE","카타르","요르단","사우디아라비아","예멘"],"유럽":["그리스","네덜란드","노르웨이","독일","몬테네그로","몰타","벨기에","스위스","스페인","슬로베니아","아이슬란드","에스토니아","영국","오스트리아","이탈리아","체코","크로아티아","튀르키예","포르투갈","폴란드","프랑스","핀란드","헝가리"],"아프리카":["나미비아","남아공","마다가스카르","모로코","모리셔스","보츠와나","세이셸","에티오피아","우간다","이집트","짐바브웨·잠비아","탄자니아"],"북미·카리브":["미국","미국 하와이","캐나다","캐나다 유콘","멕시코","쿠바","세인트루시아"],"중남미":["베네수엘라","볼리비아","브라질","브라질·아르헨티나","에콰도르","칠레","칠레·아르헨티나","콜롬비아","페루"],"오세아니아":["뉴질랜드","호주","피지","팔라우","사모아","투발루","나우루","쿡 제도","파푸아뉴기니","프랑스령 폴리네시아"],"극지·외딴 섬":["남극","그린란드","영국령"]};
+const C2={};for(const k in CM)for(const c of CM[k])C2[c]=k;
+const cont=(a,b)=>a==="괌"||a==="사이판"?"오세아니아":C2[b]||"극지·외딴 섬";
 const KEY="travel-tier-v1";
 let on=new Set();
 try{on=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
 const id=(p,i)=>p+"-"+i;
+const $=s=>document.getElementById(s);
 const max=T.reduce((s,t)=>s+t.p*t.c.length,0);
-document.getElementById("mx").textContent=max;
-document.getElementById("tiers").innerHTML=T.map(t=>`<section class="tier"><div class="th"><h2>${t.p}점 · ${t.n}</h2><span class="cnt" id="c${t.p}"></span></div><p class="why">${t.w}</p><div class="grid">${t.c.map((x,i)=>[x,i]).sort((p,q)=>p[0][1].localeCompare(q[0][1],"ko")||p[0][0].localeCompare(q[0][0],"ko")).map(([[a,b],i])=>`<button class="city" data-id="${id(t.p,i)}" aria-pressed="false"><b>${a}</b><span>${b}</span><em class="stamp">${t.p}점</em></button>`).join("")}</div></section>`).join("");
-const calc=()=>{let s=0,n=0;T.forEach(t=>{let k=0;t.c.forEach((_,i)=>{if(on.has(id(t.p,i)))k++});s+=k*t.p;n+=k;document.getElementById("c"+t.p).textContent=`${k} / ${t.c.length}`});return{s,n,r:R.filter(r=>s>=r[0]).pop()[1]}};
-const render=()=>{document.querySelectorAll(".city").forEach(b=>{const v=on.has(b.dataset.id);b.classList.toggle("on",v);b.setAttribute("aria-pressed",v)});const{s,n,r}=calc();document.getElementById("sc").textContent=s;document.getElementById("ct").textContent=n;document.getElementById("rk").textContent=r;document.getElementById("bar").style.width=(s/max*100)+"%";try{localStorage.setItem(KEY,JSON.stringify([...on]))}catch(e){}};
-const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)};
-document.getElementById("tiers").addEventListener("click",e=>{const b=e.target.closest(".city");if(!b)return;const k=b.dataset.id;on.has(k)?on.delete(k):on.add(k);render()});
-document.getElementById("reset").addEventListener("click",()=>{on.clear();render();toast("여권을 새로 발급받았어요")});
-document.getElementById("copy").addEventListener("click",async()=>{const{s,n,r}=calc();const per=T.map(t=>`${t.p}점 ${t.c.filter((_,i)=>on.has(id(t.p,i))).length}곳`).join(" / ");try{await navigator.clipboard.writeText(`✈️ 한국 출발 난이도판 세계 도시 테스트\n내 점수: ${s} / ${max}점 (${n}곳)\n등급: ${r}\n${per}`);toast("복사했어요! 친구한테 자랑하세요")}catch(e){toast("복사가 막혔어요. 점수를 캡처해 주세요")}});
+$("mx").textContent=max;
+const col=p=>`--t:var(--t${p});--d:var(--d${p})`;
+$("chips").innerHTML=T.map(t=>`<a class="chip" href="#t${t.p}" style="${col(t.p)}">${t.p}점<b id="k${t.p}"></b></a>`).join("");
+$("tiers").innerHTML=T.map(t=>{
+ const g={};t.c.forEach(([a,b],i)=>{const k=cont(a,b);(g[k]=g[k]||[]).push([a,b,i])});
+ const body=CO.filter(k=>g[k]).map(k=>`<div class="ctry">${k}<small>${g[k].length}</small></div><div class="grid">${g[k].sort((x,y)=>x[1].localeCompare(y[1],"ko")||x[0].localeCompare(y[0],"ko")).map(([a,b,i])=>`<button class="city" data-id="${id(t.p,i)}" aria-pressed="false">${a}<small>${b}</small></button>`).join("")}</div>`).join("");
+ return `<section class="tier" id="t${t.p}" style="${col(t.p)}"><div class="th"><div class="num">${t.p}</div><div><h2>${t.n}</h2><p>${t.w}</p></div><span class="cnt" id="c${t.p}"></span></div><div class="body">${body}</div></section>`}).join("");
+const calc=()=>{let s=0,n=0;T.forEach(t=>{let k=0;t.c.forEach((_,i)=>{if(on.has(id(t.p,i)))k++});s+=k*t.p;n+=k;$("c"+t.p).textContent=`${k} / ${t.c.length}`;$("k"+t.p).textContent=`${k}/${t.c.length}`});const ri=R.filter(r=>s>=r[0]).length-1;return{s,n,r:R[ri][1],ri}};
+const render=()=>{document.querySelectorAll(".city").forEach(b=>{const v=on.has(b.dataset.id);b.classList.toggle("on",v);b.setAttribute("aria-pressed",v)});const{s,n,r,ri}=calc();$("sc").textContent=s;$("ct").textContent=n;$("rk").textContent=r;$("say").textContent=SAY[ri];if(ri!==lastRi){$("mascot").innerHTML=mascot(ri,true);lastRi=ri}if(friend)$("chS").textContent=s>friend.s?` 내가 이겼어요! (${s}점)`:s===friend.s?" 지금은 동점이에요!":` 이길 수 있어요? ${friend.s-s}점 남았어요`;$("bar").style.width=(s/max*100)+"%";try{localStorage.setItem(KEY,JSON.stringify([...on]))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)};
+$("tiers").addEventListener("click",e=>{const b=e.target.closest(".city");if(!b)return;const k=b.dataset.id;on.has(k)?on.delete(k):on.add(k);render()});
+$("reset").addEventListener("click",()=>{if(!on.size)return toast("이미 새 여권이에요");on.clear();render();toast("여권을 새로 발급받았어요")});
+const BASE=location.origin+location.pathname;
+let nm="";try{nm=localStorage.getItem("travel-name")||""}catch(e){}
+const svgURL=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+const link=()=>{const{s}=calc();const u=new URL(BASE);u.searchParams.set("s",s);if(nm)u.searchParams.set("n",nm);return u.href};
+const shareText=()=>{const{s,r}=calc();return `나는 ${s}점 · ${r}! 넌 몇 점이야? 세계 도시 몇 개 가봤어? 한국 출발 난이도판 👉 ${link()}`};
+const TC=[["#d4f5e4","#178a55"],["#d6e9ff","#2463c7"],["#fff1bf","#9a6400"],["#ffe0d1","#c24619"],["#ebdfff","#6d3fd0"]];
+const drawCard=async()=>{const{s,n,r,ri}=calc();
+ try{await Promise.all([document.fonts.load('400 80px "Jua"'),document.fonts.load('700 40px "Noto Sans KR"')])}catch(e){}
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#e3d9ff");g.addColorStop(1,"#fde8f0");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle="#fff";x.beginPath();x.roundRect(70,140,940,1650,64);x.fill();
+ x.textAlign="center";x.fillStyle="#6d3fd0";x.font='700 38px "Noto Sans KR"';x.fillText("한국 출발 난이도판",540,240);
+ x.fillStyle="#2a2250";x.font='400 84px "Jua"';x.fillText("세계 도시 몇 개 가봤어?",540,340);
+ const img=new Image();img.src=svgURL(mascot(ri,false));try{await img.decode();x.drawImage(img,350,380,380,380)}catch(e){}
+ x.font='700 42px "Noto Sans KR"';x.fillStyle="#5f5880";x.fillText(nm?`${nm}의 여행 점수`:"나의 여행 점수",540,830);
+ x.font='400 240px "Jua"';x.fillStyle="#e8456b";x.fillText(s,540,1050);
+ x.font='700 40px "Noto Sans KR"';x.fillStyle="#5f5880";x.fillText(`/ ${max}점 · ${n}곳 방문`,540,1120);
+ x.font='400 62px "Jua"';const w=x.measureText(r).width+100;x.fillStyle="#ebdfff";x.beginPath();x.roundRect(540-w/2,1160,w,104,52);x.fill();x.fillStyle="#6d3fd0";x.fillText(r,540,1234);
+ T.forEach((t,j)=>{const y=1320+j*74,k=t.c.filter((_,i)=>on.has(id(t.p,i))).length,[lt,dk]=TC[j];
+  x.textAlign="left";x.font='400 42px "Jua"';x.fillStyle=dk;x.fillText(`${t.p}점`,160,y+42);
+  x.fillStyle=lt;x.beginPath();x.roundRect(265,y+12,560,38,19);x.fill();
+  if(k){x.fillStyle=dk;x.beginPath();x.roundRect(265,y+12,Math.max(38,560*k/t.c.length),38,19);x.fill()}
+  x.textAlign="right";x.font='700 36px "Noto Sans KR"';x.fillStyle="#2a2250";x.fillText(`${k}/${t.c.length}`,925,y+44)});
+ x.textAlign="center";x.fillStyle="#2a2250";x.font='700 38px "Noto Sans KR"';x.fillText("나도 해보기 →",540,1720);
+ x.fillStyle="#6d3fd0";x.font='500 32px "Noto Sans KR"';x.fillText(BASE.replace(/^https?:\/\//,""),540,1765);
+ x.fillStyle="#6d3fd0";x.font='400 44px "Jua"';x.fillText("#여행점수테스트",540,1870);
+ return new Promise(res=>c.toBlob(res,"image/png"))};
+let blob=null,pvURL="";
+const refresh=async()=>{blob=await drawCard();if(pvURL)URL.revokeObjectURL(pvURL);pvURL=URL.createObjectURL(blob);$("pv").src=pvURL};
+$("copy").addEventListener("click",()=>{$("nm").value=nm;$("dlg").showModal();refresh()});
+$("dx").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("nm").addEventListener("input",()=>{nm=$("nm").value.trim().slice(0,10);try{localStorage.setItem("travel-name",nm)}catch(e){}clearTimeout(refresh.h);refresh.h=setTimeout(refresh,300)});
+const copyLink=async()=>{try{await navigator.clipboard.writeText(shareText());toast("도전장 링크를 복사했어요!")}catch(e){toast("복사가 막혔어요. 주소창 링크를 보내주세요")}};
+$("lk").addEventListener("click",copyLink);
+$("sv").addEventListener("click",()=>{if(!blob)return;const a=document.createElement("a");a.href=pvURL;a.download="여행점수.png";document.body.appendChild(a);a.click();a.remove();toast("이미지를 저장했어요. 스토리에 올려보세요!")});
+$("sh").addEventListener("click",async()=>{if(!blob)return;const f=new File([blob],"travel-score.png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:shareText()});else if(navigator.share)await navigator.share({title:document.title,text:shareText(),url:link()});else copyLink()}catch(e){if(e.name!=="AbortError")copyLink()}});
+let friend=null;{const q=new URLSearchParams(location.search),fs=Number(q.get("s"));
+ if(q.has("s")&&Number.isInteger(fs)&&fs>=0&&fs<=max){friend={s:fs,n:(q.get("n")||"").trim().slice(0,10)||"친구"};$("chT").textContent=`${friend.n}님은 ${fs}점 · ${R.filter(r=>fs>=r[0]).pop()[1]}!`;$("chal").hidden=false}}
+$("chX").addEventListener("click",()=>{$("chal").hidden=true});
 render();
 }
 </script>
