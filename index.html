@@ -7,13 +7,16 @@
 <meta name="claude:search" content="한국에서 출발하는 기준으로 여행 난이도를 1점부터 5점까지 매긴 세계 도시·관광지 체크리스트. 가본 곳을 누르면 체크되고 점수와 여행자 등급이 바로 계산된다. 파스텔 색 카드와 귀여운 여권 캐릭터가 등급에 맞춰 말을 건다. 버킷리스트, 여행 빙고, 가본 나라 테스트.">
 <meta name="description" content="인천 출발 기준 243곳, 750점 만점. 가본 도시를 체크하고 내 여행 점수와 등급을 확인해 보세요.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cheezegom.github.io/travel-city-test/">
+<meta property="og:url" content="https://travel-score.vercel.app/">
 <meta property="og:title" content="세계 도시 몇 개 가봤어? 한국 출발 난이도판">
 <meta property="og:description" content="243곳 · 750점 만점. 나는 몇 점일까? 친구랑 점수 대결해 보세요!">
-<meta property="og:image" content="https://cheezegom.github.io/travel-city-test/og.png">
+<meta property="og:image" content="https://travel-score.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+if(location.hostname.endsWith("github.io")){let h="";try{const v=JSON.parse(localStorage.getItem("travel-tier-v1")||"[]"),n=localStorage.getItem("travel-name")||"";if(v.length||n)h="#m="+encodeURIComponent(v.join(","))+"&nm="+encodeURIComponent(n)}catch(e){}location.replace("https://travel-score.vercel.app/"+location.search+h)}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -179,6 +182,9 @@ const cont=(a,b)=>a==="괌"||a==="사이판"?"오세아니아":C2[b]||"극지·�
 const KEY="travel-tier-v1";
 let on=new Set();
 try{on=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+if(location.hash.startsWith("#m=")){const hp=new URLSearchParams(location.hash.slice(1)),ids=(hp.get("m")||"").split(",").filter(x=>/^[1-5]-\d+$/.test(x)),hn=(hp.get("nm")||"").slice(0,10);
+ ids.forEach(x=>on.add(x));try{localStorage.setItem(KEY,JSON.stringify([...on]));if(hn&&!localStorage.getItem("travel-name"))localStorage.setItem("travel-name",hn)}catch(e){}
+ history.replaceState(null,"",location.pathname+location.search)}
 const id=(p,i)=>p+"-"+i;
 const $=s=>document.getElementById(s);
 const max=T.reduce((s,t)=>s+t.p*t.c.length,0);
